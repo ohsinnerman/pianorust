@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pianorust piano</title>
+<meta name="claude:search" content="A playable piano in the browser with recorded grand piano sound. Press one computer key, such as J for B minor, and it presses the whole chord on the keyboard. Play single notes with the Q row or a mouse, change the chord on any key, choose a song key, and record a take. Black lacquer piano on a red ground. Also: virtual piano, online keyboard, chord pad, chord player.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="piano" aria-label="Piano">
+    <header class="fallboard">
+      <h1>Pianorust</h1>
+      <div class="readout" aria-live="polite">
+        <strong id="chord">Bm</strong>
+        <span id="notes">Press J</span>
+      </div>
+      <div class="take">
+        <button id="record" type="button" aria-pressed="false"><i class="dot"></i><span>Record</span></button>
+        <button id="play" type="button" aria-pressed="false">Play example</button>
+        <button id="clear" type="button" hidden>Delete take</button>
+      </div>
+    </header>
+    <div class="felt"></div>
+    <div class="keybed"><div id="keys" role="group" aria-label="Piano keys. Play them with a mouse, touch, or the Q and number rows."></div></div>
+    <div class="slip"></div>
+  </section>
+
+  <section class="chords" aria-labelledby="chords-title">
+    <div class="intro">
+      <div>
+        <h2 id="chords-title">One key plays a whole chord</h2>
+        <p>Hold J for B minor. The row below swaps major and minor. Hold Shift to add a 7th.</p>
+      </div>
+      <div class="set">
+        <label for="songkey">Chords from</label>
+        <select id="songkey"></select>
+        <button id="edit" type="button" aria-pressed="false">Change chords</button>
+      </div>
+    </div>
+    <div id="pads"></div>
+    <div id="editor" hidden>
+      <p id="editing"></p>
+      <div id="roots" class="choices" role="group" aria-label="Root note"></div>
+      <div id="qualities" class="choices" role="group" aria-label="Chord type"></div>
+    </div>
+  </section>
+
+  <section class="settings" aria-label="Settings">
+    <div class="field"><span>Volume</span><input id="volume" type="range" min="0" max="100" aria-label="Volume"></div>
+    <div class="field"><span>Touch</span><div id="touch" class="seg"></div></div>
+    <div class="field"><span>Octave <small>← →</small></span>
+      <div class="seg"><button id="down" type="button" aria-label="Octave down">−</button><output id="octave">0</output><button id="up" type="button" aria-label="Octave up">+</button></div></div>
+    <div class="field"><span>Key labels</span><div id="labels" class="seg"></div></div>
+    <div class="field"><span>Chord shape</span><div id="voicing" class="seg"></div></div>
+    <div class="field wide"><span>Add to the sound</span>
+      <div class="toggles">
+        <button id="sustain" type="button" aria-pressed="false">Sustain <kbd>Space</kbd></button>
+        <button id="bass" type="button" aria-pressed="false">Bass note</button>
+        <button id="roll" type="button" aria-pressed="false">Rolled chords</button>
+        <button id="seventh" type="button" aria-pressed="false">7ths <kbd>Shift</kbd></button>
+      </div></div>
+  </section>
+</main>
+<footer>Piano recordings: <a href="https://archive.org/details/SalamanderGrandPianoV3">Salamander Grand Piano V3</a> by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, shortened and compressed.</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
